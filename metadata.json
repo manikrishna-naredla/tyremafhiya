@@ -1,0 +1,6 @@
+{
+  "name": "CouponPass – Multi-Tenant Coupon & Pass Platform",
+  "description": "Create, share, and track digital coupons and annual service passes with QR code verification, source analytics, and repeat customer tracking.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

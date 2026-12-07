@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#141414" />
+      <stop offset="50%" stopColor="#0a0a0a" />
+      <stop offset="100%" stopColor="#1f1212" />
+    </linearGradient>
+    <radialGradient id="glowYellow" cx="75%" cy="25%" r="55%">
+      <stop offset="0%" stopColor="#ffd60a" stopOpacity="0.22" />
+      <stop offset="100%" stopColor="#ffd60a" stopOpacity="0" />
+    </radialGradient>
+    <linearGradient id="rimGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stopColor="#e5e7eb" />
+      <stop offset="50%" stopColor="#9ca3af" />
+      <stop offset="100%" stopColor="#4b5563" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bgGrad)" />
+  <rect width="800" height="600" fill="url(#glowYellow)" />
+  <!-- Grid lines -->
+  <g stroke="#262626" strokeWidth="1" opacity="0.6">
+    <line x1="0" y1="150" x2="800" y2="150" />
+    <line x1="0" y1="300" x2="800" y2="300" />
+    <line x1="0" y1="450" x2="800" y2="450" />
+    <line x1="200" y1="0" x2="200" y2="600" />
+    <line x1="400" y1="0" x2="400" y2="600" />
+    <line x1="600" y1="0" x2="600" y2="600" />
+  </g>
+  <!-- High-Detail Tubeless Tyre & Alloy Wheel Vector Illustration -->
+  <g transform="translate(400, 300)">
+    <!-- Outer Tyre Tread -->
+    <circle r="210" fill="#18181b" stroke="#27272a" strokeWidth="14" />
+    <circle r="192" fill="none" stroke="#3f3f46" strokeWidth="6" strokeDasharray="24 14" />
+    <circle r="170" fill="#09090b" stroke="#ffd60a" strokeWidth="3" strokeOpacity="0.6" />
+    <!-- Alloy Rim -->
+    <circle r="145" fill="none" stroke="url(#rimGrad)" strokeWidth="12" />
+    <!-- Brake Caliper (Red) -->
+    <path d="M 85 -85 A 115 115 0 0 1 118 25 L 88 20 A 85 85 0 0 0 62 -62 Z" fill="#e11d1d" />
+    <!-- 5 Twin Spokes -->
+    <g stroke="url(#rimGrad)" strokeWidth="14" strokeLinecap="round">
+      <line x1="0" y1="0" x2="0" y2="-140" />
+      <line x1="0" y1="0" x2="133" y2="-43" />
+      <line x1="0" y1="0" x2="82" y2="113" />
+      <line x1="0" y1="0" x2="-82" y2="113" />
+      <line x1="0" y1="0" x2="-133" y2="-43" />
+    </g>
+    <!-- Center Hub -->
+    <circle r="38" fill="#18181b" stroke="#ffd60a" strokeWidth="4" />
+    <circle r="14" fill="#ffd60a" />
+    <!-- Tubeless Puncture Seal & Shield Badge -->
+    <g transform="translate(125, -115)">
+      <circle r="54" fill="#0a0a0a" stroke="#22c55e" strokeWidth="4" />
+      <path d="M -22 2 L -6 18 L 24 -14" fill="none" stroke="#22c55e" strokeWidth="8" strokeLinecap="round" strokeLinejoin="round" />
+    </g>
+  </g>
+</svg>

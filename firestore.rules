@@ -1,0 +1,114 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Helper: Check if the caller is signed in
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Helper: Fetch caller's user profile
+    function getUserDoc() {
+      return get(/databases/$(database)/documents/users/$(request.auth.uid)).data;
+    }
+
+    // Helper: Check if caller belongs to the specified tenantId
+    function belongsToTenant(tenantId) {
+      return isSignedIn() &&
+        exists(/databases/$(database)/documents/users/$(request.auth.uid)) &&
+        getUserDoc().tenantId == tenantId;
+    }
+
+    // Helper: Check if caller is an owner of the specified tenantId
+    function isTenantOwner(tenantId) {
+      return belongsToTenant(tenantId) && getUserDoc().role == 'owner';
+    }
+
+    // Helper: Check if caller is owner or staff of the specified tenantId
+    function isTenantMember(tenantId) {
+      return belongsToTenant(tenantId) && (getUserDoc().role == 'owner' || getUserDoc().role == 'staff');
+    }
+
+    // 1. tenants/{tenantId}
+    // Public can read tenant branding/contact fields; only tenant owner can update settings.
+    match /tenants/{tenantId} {
+      allow get, list: if true;
+      allow create, update: if isTenantOwner(tenantId)
+        && request.resource.data.brandName is string
+        && request.resource.data.brandName.size() >= 2
+        && request.resource.data.brandName.size() <= 120
+        && request.resource.data.slug is string
+        && request.resource.data.phones is list
+        && request.resource.data.services is list;
+      allow delete: if false;
+    }
+
+    // 2. users/{uid}
+    // Users can read their own profile or co-workers in the same tenant; only owner can create/update/delete staff.
+    match /users/{uid} {
+      allow get: if isSignedIn() && (request.auth.uid == uid || belongsToTenant(resource.data.tenantId));
+      allow list: if isSignedIn() && belongsToTenant(resource.data.tenantId);
+      allow create, update: if isTenantOwner(request.resource.data.tenantId)
+        && request.resource.data.role in ['owner', 'staff']
+        && request.resource.data.name is string
+        && request.resource.data.name.size() >= 2
+        && request.resource.data.name.size() <= 100;
+      allow delete: if isTenantOwner(resource.data.tenantId) && request.auth.uid != uid;
+    }
+
+    // 3. coupons/{couponId}
+    // Public can read only active coupons; tenant members can read all tenant coupons; only owner can create/edit/delete.
+    match /coupons/{couponId} {
+      allow get, list: if resource.data.status == 'active' || isTenantMember(resource.data.tenantId);
+      allow create, update: if isTenantOwner(request.resource.data.tenantId)
+        && request.resource.data.title is string
+        && request.resource.data.title.size() >= 2
+        && request.resource.data.title.size() <= 120
+        && request.resource.data.price is number
+        && request.resource.data.price > 0
+        && request.resource.data.discountType in ['none', 'percent', 'flat']
+        && request.resource.data.totalLimit is int
+        && request.resource.data.totalLimit >= 1
+        && request.resource.data.perCustomerLimit is int
+        && request.resource.data.perCustomerLimit >= 1
+        && request.resource.data.status in ['draft', 'active', 'paused', 'expired'];
+      allow delete: if isTenantOwner(resource.data.tenantId);
+    }
+
+    // 4. passes/{passId}
+    // Public can NEVER read or write passes directly (voucher page uses getVoucher Cloud Function with passId + token).
+    // All writes affecting money or counts go through Cloud Functions.
+    match /passes/{passId} {
+      allow get, list: if isTenantMember(resource.data.tenantId);
+      allow create, update, delete: if false;
+    }
+
+    // 5. customers/{customerId}
+    // Public can NEVER read customers. Maintained exclusively by Cloud Function triggers.
+    match /customers/{customerId} {
+      allow get, list: if isTenantMember(resource.data.tenantId);
+      allow create, update, delete: if false;
+    }
+
+    // 6. visits/{visitId}
+    // Public can NEVER read visits. Logged exclusively via logVisit Cloud Function.
+    match /visits/{visitId} {
+      allow get, list: if isTenantMember(resource.data.tenantId);
+      allow create, update, delete: if false;
+    }
+
+    // 7. events/{eventId}
+    // Logged via Cloud Functions / server endpoints; readable by tenant members.
+    match /events/{eventId} {
+      allow get, list: if isTenantMember(resource.data.tenantId);
+      allow create, update, delete: if false;
+    }
+
+    // 8. stats/{statId}
+    // Maintained by Cloud Function triggers so dashboard reads are cheap.
+    match /stats/{statId} {
+      allow get, list: if isTenantMember(resource.data.tenantId);
+      allow create, update, delete: if false;
+    }
+  }
+}

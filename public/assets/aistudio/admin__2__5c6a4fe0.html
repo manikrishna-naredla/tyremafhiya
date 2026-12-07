@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CouponHub Admin</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<style>
+:root{--bg:#f4f5fa;--cd:#fff;--tx:#1b1f2a;--mu:#6b7280;--pr:#5b3df5;--ok:#12a150;--wr:#e8590c;--bd:#e5e7eb;--sf:#eef0ff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#12141c;--cd:#1c1f2b;--tx:#eef0f6;--mu:#9aa2b3;--bd:#2c3040;--sf:#262a40;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#12141c;--cd:#1c1f2b;--tx:#eef0f6;--mu:#9aa2b3;--bd:#2c3040;--sf:#262a40;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.w{max-width:1040px;margin:0 auto;padding:14px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.logo{font-weight:800;font-size:18px}.logo b{color:var(--pr)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin-bottom:14px}
+.tabs button,.btn{border:1px solid var(--bd);background:var(--cd);color:var(--tx);padding:8px 14px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;white-space:nowrap}
+.tabs button.on,.btn.p{background:var(--pr);border-color:var(--pr);color:#fff}
+.btn.s{padding:5px 10px;font-size:13px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:14px}
+.card h3{margin:0 0 10px;font-size:15px}
+.kp{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin-bottom:14px}
+.kp div{background:var(--cd);border:1px solid var(--bd);border-radius:14px;padding:12px}
+.kp small{color:var(--mu);display:block}.kp b{font-size:22px}
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
+.ch{display:flex;align-items:flex-end;gap:5px;height:130px}
+.ch i{flex:1;background:var(--pr);border-radius:5px 5px 0 0;min-height:2px;position:relative}
+.ch i span{position:absolute;top:-16px;left:0;right:0;text-align:center;font-size:10px;font-style:normal;color:var(--mu)}
+.lb{display:flex;justify-content:space-between;font-size:10px;color:var(--mu);margin-top:4px}.lb span{flex:1;text-align:center}
+.hb{margin:7px 0}.hb div{display:flex;justify-content:space-between;font-size:13px}
+.hb u{display:block;height:8px;background:var(--sf);border-radius:6px;margin-top:3px;overflow:hidden}.hb u i{display:block;height:100%;background:var(--pr)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--bd);white-space:nowrap}th{color:var(--mu);font-weight:600}
+.bg{padding:2px 8px;border-radius:20px;font-size:11px;font-weight:700;background:var(--sf);color:var(--pr)}.bg.g{background:#12a15022;color:var(--ok)}.bg.o{background:#e8590c22;color:var(--wr)}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+label{display:block;font-size:12px;color:var(--mu);margin:8px 0 3px}
+.fr{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.lk{display:flex;gap:6px;align-items:center;margin:5px 0}.lk span{width:80px;font-size:12px;color:var(--mu);flex:none}.lk input{font-size:12px;padding:6px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:10px;z-index:9}
+.qr svg{width:130px;height:130px;background:#fff;border-radius:8px;padding:4px}
+/* public page */
+.bar{background:#111;color:#fff;font-size:12px;padding:6px 14px;display:flex;justify-content:space-between}.bar a{color:#9fe}
+.hero{color:#fff;padding:44px 18px 60px;text-align:center}.hero .em{font-size:54px}.hero h1{margin:6px 0;font-size:30px}.hero p{max-width:520px;margin:6px auto;opacity:.92}
+.pp{max-width:880px;margin:-36px auto 0;padding:0 14px 40px;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.price{font-size:32px;font-weight:800}.price s{font-size:16px;color:var(--mu);font-weight:400}
+.chip{display:inline-block;background:var(--sf);padding:3px 10px;border-radius:20px;font-size:12px;margin:2px}
+.st{display:flex;gap:10px;margin:8px 0}.st b{background:var(--pr);color:#fff;width:24px;height:24px;border-radius:50%;text-align:center;flex:none;font-size:13px;line-height:24px}
+.pm{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pm label{border:1px solid var(--bd);border-radius:10px;padding:9px;margin:0;color:var(--tx);cursor:pointer}
+.err{color:#d92d20;font-size:13px;min-height:18px}
+.ok{text-align:center}.ok h2{color:var(--ok);margin:4px 0}
+</style></head><body>
+<div id="app"></div><div id="tt"></div>
+<script>
+const $=s=>document.querySelector(s),R=n=>'₹'+Math.round(n).toLocaleString('en-IN'),D=864e5,NOW=new Date('2026-12-04T10:00:00').getTime();
+const P={car:'<path d="M3 13l2-5a2 2 0 0 1 1.9-1.3h10.2A2 2 0 0 1 19 8l2 5v5h-3v-2H6v2H3z"/><circle cx="7.5" cy="14" r=".6"/><circle cx="16.5" cy="14" r=".6"/>',drop:'<path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/>',sparkle:'<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',wrench:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',pin:'<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>',armchair:'<path d="M6 11V8a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3"/><path d="M4 12a2 2 0 0 1 4 0v3h8v-3a2 2 0 0 1 4 0v5H4z"/><path d="M7 17v3M17 17v3"/>',phone:'<rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/>',card:'<rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h3"/>',bank:'<path d="M3 9l9-5 9 5zM5 9v8M9.5 9v8M14.5 9v8M19 9v8M3 20h18"/>',store:'<path d="M4 9l1.5-5h13L20 9M4 9a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0A2.7 2.7 0 0 0 20 9M5 11.5V20h14v-8.5M10 20v-5h4v5"/>',lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',check:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',tag:'<path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1"/>',chart:'<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>',users:'<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/>',receipt:'<path d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6"/>',repeat:'<path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4"/>',plus:'<path d="M12 5v14M5 12h14"/>',eye:'<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',ticket:'<path d="M3 8a2 2 0 0 0 0 4v0a2 2 0 0 0 0 4v2h18v-2a2 2 0 0 1 0-4 2 2 0 0 1 0-4V6H3zM14 6v12"/>'};
+const ic=(n,s=20)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="vertical-align:-4px">${P[n]||''}</svg>`;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const dt=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'});
+let sd=7;const rnd=()=>(sd=sd*16807%2147483647)/2147483647;
+const S={brand:'Sparkle Car Care',coupons:[
+{id:'c1',title:'1-Year Car Care Membership',desc:'Unlimited exterior foam washes, a monthly interior vacuum and 2 free ceramic wax coats for 12 months.',price:12000,type:'pct',val:40,from:'2026-01-01',to:'2026-12-31',limit:500,per:3,views:0,color:'#1971c2',icon:'car',terms:'Valid for one vehicle (registration number required)|Offer is non-transferable|Renewal allowed up to the per-customer limit'},
+{id:'c2',title:'Foam Wash + Interior Combo',desc:'Premium foam wash with deep interior vacuum, dashboard polish and tyre shine. Pickup available.',price:899,type:'flat',val:200,from:'2026-06-01',to:'2026-12-31',limit:400,per:5,views:0,color:'#e8590c',icon:'drop',terms:'Hatchback and sedan; SUV surcharge of ₹150|Advance booking recommended'}],bk:[]};
+const nm=['Ravi','Anil','Sneha','Lakshmi','Kiran','Suresh','Divya','Mahesh','Priya','Ramesh','Anitha','Srinivas','Pooja','Venkat','Swathi','Naveen','Harish','Madhavi','Sai','Bhavani'];
+const CU=[...Array(40)].map((_,i)=>({n:nm[i%20]+' '+['Reddy','Rao','Goud','Naidu','Varma'][i%5],m:'9'+String(Math.floor(1e8+rnd()*9e8)),e:nm[i%20].toLowerCase()+i+'@gmail.com'}));
+const SRC=['instagram','whatsapp','facebook','qr'],PAY=['UPI','Card','Net Banking','Pay at store'];
+const fin=c=>c.type==='pct'?c.price*(1-c.val/100):c.price-c.val;
+for(let i=0;i<150;i++){const c=rnd()<.65?S.coupons[0]:S.coupons[1],u=CU[Math.floor(rnd()*rnd()*40)],s=SRC[Math.floor(rnd()*4)],off=rnd()<.3;
+S.bk.push({id:'B'+(1000+i),c:c.id,n:u.n,m:u.m,e:u.e,t:NOW-rnd()*365*D,src:off?'walk-in':s,mode:off?'offline':'online',pay:off?'Cash':PAY[Math.floor(rnd()*3)],amt:fin(c)})}
+S.bk.sort((a,b)=>b.t-a.t);S.coupons.forEach(c=>c.views=S.bk.filter(b=>b.c==c.id).length*7+40);
+try{const x=JSON.parse(localStorage.getItem('ch_s')||'null');if(x&&x.coupons)Object.assign(S,x)}catch(e){}
+const save=()=>{try{localStorage.setItem('ch_s',JSON.stringify(S))}catch(e){}};
+let tab='dash',rg=365,fm='all',showNew=false,qs='';
+const link=(id,s)=>new URL('customer.html?c='+id+'&src='+s,location.href).href;
+function qr(t){try{const q=qrcode(0,'M');q.addData(t);q.make();return q.createSvgTag({cellSize:4,margin:2,scalable:true})}catch(e){return '<small>QR loads online</small>'}}
+function toast(m){$('#tt').innerHTML='<div class="toast">'+m+'</div>';setTimeout(()=>$('#tt').innerHTML='',1800)}
+function cp(id){const i=$('#'+id);i.select();try{navigator.clipboard.writeText(i.value).then(()=>toast('Link copied'),()=>toast('Press & hold to copy'))}catch(e){toast('Press & hold to copy')}}
+function bars(a){const m=Math.max(1,...a.map(x=>x[1]));return a.map(x=>`<div class="hb"><div><span>${x[0]}</span><b>${x[2]||x[1]}</b></div><u><i style="width:${x[1]/m*100}%"></i></u></div>`).join('')}
+function custs(list){const m={};list.forEach(b=>{const o=m[b.m]||(m[b.m]={n:b.n,m:b.m,e:b.e,v:0,s:0,l:0});o.v++;o.s+=b.amt;o.l=Math.max(o.l,b.t)});return Object.values(m).sort((a,b)=>b.v-a.v||b.s-a.s)}
+/* ---------- ADMIN ---------- */
+function adm(){const T=[['dash','chart','Dashboard'],['cp','ticket','Coupons'],['cu','users','Customers'],['bk','receipt','Bookings']];
+$('#app').innerHTML=`<div class="w"><div class="top"><div class="logo">Coupon<b>Hub</b> · <span style="font-weight:500;color:var(--mu)">${esc(S.brand)}</span></div><span class="bg g">Admin</span></div>
+<div class="tabs">${T.map(t=>`<button class="${tab==t[0]?'on':''}" onclick="tab='${t[0]}';adm()">${ic(t[1],16)} ${t[2]}</button>`).join('')}</div><div id="v"></div></div>`;
+({dash,cp:cps,cu:cus,bk:bks})[tab]()}
+function dash(){const f=S.bk.filter(b=>b.t>NOW-rg*D),v=S.coupons.reduce((a,c)=>a+c.views,0)*rg/365,cs=custs(f),rep=cs.filter(c=>c.v>1),on=f.filter(b=>b.mode=='online').length,rev=f.reduce((a,b)=>a+b.amt,0);
+const ms=[...Array(12)].map((_,i)=>{const d=new Date(2026,11-11+i,1),e=new Date(2026,11-10+i,1);return[d.toLocaleString('en',{month:'short'}),S.bk.filter(b=>b.t>=d&&b.t<e).length]}),mx=Math.max(1,...ms.map(m=>m[1]));
+const sc=['instagram','whatsapp','facebook','qr','walk-in'].map(s=>[s[0].toUpperCase()+s.slice(1),f.filter(b=>b.src==s).length]);
+$('#v').innerHTML=`<div style="margin-bottom:10px"><select onchange="rg=+this.value;adm()" style="width:auto"><option value="30" ${rg==30?'selected':''}>Last 30 days</option><option value="90" ${rg==90?'selected':''}>Last 90 days</option><option value="365" ${rg==365?'selected':''}>Last 1 year</option></select></div>
+<div class="kp"><div><small>Page views</small><b>${Math.round(v)}</b></div><div><small>Bookings</small><b>${f.length}</b></div><div><small>Revenue</small><b>${R(rev)}</b></div><div><small>Conversion</small><b>${(f.length/Math.max(v,1)*100).toFixed(1)}%</b></div><div><small>Unique customers</small><b>${cs.length}</b></div><div><small>Repeat customers</small><b>${rep.length}</b><small>${Math.round(rep.length/Math.max(cs.length,1)*100)}% of customers</small></div></div>
+<div class="card"><h3>Bookings per month</h3><div class="ch" style="margin-top:20px">${ms.map(m=>`<i style="height:${m[1]/mx*100}%"><span>${m[1]}</span></i>`).join('')}</div><div class="lb">${ms.map(m=>`<span>${m[0]}</span>`).join('')}</div></div>
+<div class="g2"><div class="card"><h3>Online vs Offline</h3>${bars([['Online (via link / QR)',on],['Offline (walk-in)',f.length-on]])}</div><div class="card"><h3>Where customers came from</h3>${bars(sc)}</div></div>
+<div class="card"><h3>${ic('repeat',16)} Repeat customers (how many times each came back)</h3><div class="tw"><table><tr><th>Customer</th><th>Mobile</th><th>Visits</th><th>Total spent</th><th>Last visit</th></tr>${rep.slice(0,8).map(c=>`<tr><td>${esc(c.n)}</td><td>${c.m}</td><td><span class="bg">${c.v}×</span></td><td>${R(c.s)}</td><td>${dt(c.l)}</td></tr>`).join('')||'<tr><td colspan=5>No repeat customers yet</td></tr>'}</table></div></div>`}
+function cps(){const sel=localStorage;
+$('#v').innerHTML=`<button class="btn p" onclick="showNew=!showNew;adm()">+ New coupon</button><div style="height:12px"></div>
+${showNew?`<div class="card"><h3>Create coupon</h3><div class="fr"><div><label>Offer title</label><input id="nt" placeholder="Diwali Special"></div><div><label>Icon</label><select id="ne"><option value="car">Car</option><option value="drop">Wash</option><option value="sparkle">Detailing</option><option value="shield">Coating</option><option value="wrench">Service</option></select></div><div><label>Original price (₹)</label><input id="np" type="number" value="1000"></div><div><label>Discount type</label><select id="ny"><option value="pct">Percent %</option><option value="flat">Flat ₹</option></select></div><div><label>Discount value</label><input id="nv" type="number" value="20"></div><div><label>Valid from</label><input id="nf" type="date" value="2026-12-04"></div><div><label>Valid till</label><input id="nto" type="date" value="2027-12-03"></div><div><label>Total coupons</label><input id="nl" type="number" value="100"></div><div><label>Max uses per customer (repeat)</label><input id="nr" type="number" value="1"></div><div><label>Theme colour</label><input id="nc" type="color" value="#5b3df5"></div></div><label>Description</label><textarea id="nd" rows="2"></textarea><label>Terms (one per line)</label><textarea id="nm" rows="2"></textarea><div style="margin-top:10px"><button class="btn p" onclick="addC()">Create &amp; get link + QR</button></div></div>`:''}
+${S.coupons.map(c=>{const b=S.bk.filter(x=>x.c==c.id),left=c.limit-b.length;return`<div class="card"><div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap"><div><b style="font-size:17px">${ic(c.icon||'tag',18)} ${esc(c.title)}</b><div style="color:var(--mu);font-size:13px">${R(c.price)} → <b>${R(fin(c))}</b> · ${dt(c.from)} – ${dt(c.to)} · max ${c.per}× per customer</div></div><button class="btn s" onclick="window.open('customer.html?c=${c.id}&src=direct','_blank')">${ic('eye',14)} Preview customer page</button></div>
+<div class="kp" style="margin:12px 0"><div><small>Views</small><b>${c.views}</b></div><div><small>Bookings</small><b>${b.length}</b></div><div><small>Revenue</small><b>${R(b.reduce((a,x)=>a+x.amt,0))}</b></div><div><small>Left</small><b>${Math.max(left,0)}</b></div></div>
+<div class="g2"><div><b style="font-size:13px">Share links (tracked by source)</b>${SRC.map(s=>`<div class="lk"><span>${s=='qr'?'QR / poster':s}</span><input id="l-${c.id}-${s}" readonly value="${link(c.id,s)}"><button class="btn s" onclick="cp('l-${c.id}-${s}')">Copy</button></div>`).join('')}</div><div class="qr"><b style="font-size:13px">QR code (print on poster / shop counter)</b><div style="margin-top:6px">${qr(link(c.id,'qr'))}</div></div></div></div>`}).join('')}`}
+function addC(){const g=i=>$('#'+i).value,t=g('nt').trim();if(!t)return toast('Enter offer title');
+S.coupons.push({id:'c'+(S.coupons.length+1),title:t,icon:g('ne'),desc:g('nd')||'Exclusive offer from '+S.brand,price:+g('np'),type:g('ny'),val:+g('nv'),from:g('nf'),to:g('nto'),limit:+g('nl'),per:+g('nr')||1,views:0,color:g('nc'),terms:g('nm').split('\n').filter(Boolean).join('|')||'Terms apply'});showNew=false;save();adm();toast('Coupon created — link & QR ready')}
+function cus(){$('#v').innerHTML=`<div class="card"><h3>Customer database</h3><input placeholder="Search name or mobile…" value="${esc(qs)}" oninput="qs=this.value;ctab()"><div class="tw" id="ct" style="margin-top:10px"></div></div>`;ctab()}
+function ctab(){const l=custs(S.bk).filter(c=>(c.n+c.m).toLowerCase().includes(qs.toLowerCase()));$('#ct').innerHTML=`<table><tr><th>Name</th><th>Mobile</th><th>Email</th><th>Visits</th><th>Spent</th><th>Last</th><th></th></tr>${l.slice(0,60).map(c=>`<tr><td>${esc(c.n)}</td><td>${c.m}</td><td>${esc(c.e)}</td><td>${c.v}</td><td>${R(c.s)}</td><td>${dt(c.l)}</td><td><span class="bg ${c.v>1?'g':''}">${c.v>1?'Repeat':'New'}</span></td></tr>`).join('')}</table><small style="color:var(--mu)">${l.length} customers</small>`}
+function bks(){const l=S.bk.filter(b=>fm=='all'||b.mode==fm).slice(0,50);
+$('#v').innerHTML=`<div class="card"><h3>${ic('plus',16)} Add walk-in (offline) booking</h3><div class="fr"><div><label>Coupon</label><select id="wc">${S.coupons.map(c=>`<option value="${c.id}">${esc(c.title)}</option>`).join('')}</select></div><div><label>Name</label><input id="wn"></div><div><label>Mobile</label><input id="wm" inputmode="numeric" maxlength="10"></div><div><label>Payment</label><select id="wp"><option>Cash</option><option>UPI</option><option>Card</option></select></div></div><div style="margin-top:10px"><button class="btn p" onclick="walk()">Record booking</button></div></div>
+<div class="card"><h3>All bookings</h3><div class="tabs">${['all','online','offline'].map(m=>`<button class="${fm==m?'on':''}" onclick="fm='${m}';adm()">${m}</button>`).join('')}</div><div class="tw"><table><tr><th>ID</th><th>Date</th><th>Customer</th><th>Mobile</th><th>Coupon</th><th>Source</th><th>Mode</th><th>Pay</th><th>Amount</th></tr>${l.map(b=>`<tr><td>${b.id}</td><td>${dt(b.t)}</td><td>${esc(b.n)}</td><td>${b.m}</td><td>${b.c}</td><td>${b.src}</td><td><span class="bg ${b.mode=='online'?'':'o'}">${b.mode}</span></td><td>${b.pay}</td><td>${R(b.amt)}</td></tr>`).join('')}</table></div></div>`}
+function walk(){const c=S.coupons.find(x=>x.id==$('#wc').value),n=$('#wn').value.trim(),m=$('#wm').value.trim();if(!n||!/^[6-9]\d{9}$/.test(m))return toast('Enter valid name & 10-digit mobile');
+S.bk.unshift({id:'B'+(1000+S.bk.length),c:c.id,n,m,e:'-',t:Date.now(),src:'walk-in',mode:'offline',pay:$('#wp').value,amt:fin(c)});save();adm();toast('Offline booking recorded')}
+
+adm();
+</script></body></html>

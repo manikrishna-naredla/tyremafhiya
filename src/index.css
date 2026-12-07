@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ac: #ffd60a;
+    --accent-red: #e11d1d;
+    --bg-dark: #0a0a0a;
+    --card-dark: #141414;
+    --border-dark: #262626;
+    --font-display: 'Barlow Condensed', system-ui, sans-serif;
+    --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* Custom utility matching customer.html */
+.customer-hero-bg {
+  background: radial-gradient(ellipse at 80% 20%, rgba(255, 214, 10, 0.14), transparent 55%),
+    radial-gradient(ellipse at 20% 90%, rgba(225, 29, 29, 0.14), transparent 55%);
+}
+
+.customer-hero-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.96;
+  letter-spacing: 0.5px;
+}
+
+.customer-section-title {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-style: italic;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}

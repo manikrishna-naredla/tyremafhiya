@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      (function () {
+        var NativeWebSocket = window.WebSocket;
+        if (NativeWebSocket) {
+          var WrappedWebSocket = function (url, protocols) {
+            var isViteHmr =
+              protocols === 'vite-hmr' ||
+              protocols === 'vite-ping' ||
+              (Array.isArray(protocols) && protocols.indexOf('vite-hmr') !== -1) ||
+              (typeof url === 'string' && url.indexOf('token=') !== -1);
+            if (isViteHmr) {
+              var dummy = new EventTarget();
+              dummy.url = String(url || '');
+              dummy.readyState = 1;
+              dummy.CONNECTING = 0;
+              dummy.OPEN = 1;
+              dummy.CLOSING = 2;
+              dummy.CLOSED = 3;
+              dummy.protocol = 'vite-hmr';
+              dummy.extensions = '';
+              dummy.bufferedAmount = 0;
+              dummy.binaryType = 'blob';
+              dummy.send = function () {};
+              dummy.close = function () {
+                dummy.readyState = 3;
+              };
+              return dummy;
+            }
+            return protocols !== undefined
+              ? new NativeWebSocket(url, protocols)
+              : new NativeWebSocket(url);
+          };
+          WrappedWebSocket.prototype = NativeWebSocket.prototype;
+          WrappedWebSocket.CONNECTING = NativeWebSocket.CONNECTING;
+          WrappedWebSocket.OPEN = NativeWebSocket.OPEN;
+          WrappedWebSocket.CLOSING = NativeWebSocket.CLOSING;
+          WrappedWebSocket.CLOSED = NativeWebSocket.CLOSED;
+          window.WebSocket = WrappedWebSocket;
+        }
+        if ('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations) {
+          navigator.serviceWorker
+            .getRegistrations()
+            .then(function (regs) {
+              regs.forEach(function (reg) {
+                if (
+                  reg.active &&
+                  reg.active.scriptURL &&
+                  reg.active.scriptURL.indexOf('dev-sw') !== -1
+                ) {
+                  reg.unregister();
+                }
+              });
+            })
+            .catch(function () {});
+        }
+        window.addEventListener(
+          'unhandledrejection',
+          function (event) {
+            if (
+              event &&
+              event.reason &&
+              typeof event.reason.message === 'string' &&
+              event.reason.message.indexOf('WebSocket closed without opened') !== -1
+            ) {
+              event.preventDefault();
+              event.stopImmediatePropagation();
+            }
+          },
+          true
+        );
+      })();
+    </script>
+    <meta name="theme-color" content="#ffd60a" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;1,800&family=Poppins:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <title>Tyre Mafia Siddipet – ₹999 New Year Special Offer (1 Year Unlimited Pass)</title>
+    <meta name="description" content="Get 1 full year of unlimited Wheel Balancing, 3D Wheel Alignment, Nitrogen Air, Tyre Change & Tyre Puncture service at Tyre Mafia Siddipet (Manikanta Wheels) for only ₹999." />
+    <meta property="og:title" content="Tyre Mafia Siddipet – ₹999 New Year Special Offer (1 Year Unlimited Pass)" />
+    <meta property="og:description" content="Get 1 full year of unlimited Wheel Balancing, 3D Wheel Alignment, Nitrogen Air, Tyre Change & Tyre Puncture service at Tyre Mafia Siddipet (Manikanta Wheels) for only ₹999." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/extracted-assets/banner.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Tyre Mafia Siddipet – ₹999 New Year Special Offer (1 Year Unlimited Pass)" />
+    <meta name="twitter:description" content="Get 1 full year of unlimited Wheel Balancing, 3D Wheel Alignment, Nitrogen Air, Tyre Change & Tyre Puncture service at Tyre Mafia Siddipet (Manikanta Wheels) for only ₹999." />
+    <meta name="twitter:image" content="/extracted-assets/banner.jpg" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
